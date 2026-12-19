@@ -1,0 +1,14 @@
+CFR 1.4 • Windows 8.1 x86
+CPython 3.10.11 (Python Software Foundation) — https://www.nuget.org/packages/pythonx86/3.10.11
+PySide2 and Shiboken2 5.15.2.1 (The Qt Company) — https://pypi.org/project/PySide2/5.15.2.1/
+Qt 5.15.18 (The Qt Company), динамические библиотеки, LGPLv3. Тексты лицензий включены в папку licenses.
+Исходные тексты Qt без изменений
+https://download.qt.io/archive/qt/5.15/5.15.18/submodules/qtbase-everywhere-opensource-src-5.15.18.zip
+https://download.qt.io/archive/qt/5.15/5.15.18/submodules/qtdeclarative-everywhere-opensource-src-5.15.18.zip
+https://download.qt.io/archive/qt/5.15/5.15.18/submodules/qtsvg-everywhere-opensource-src-5.15.18.zip
+Исходные тексты PySide2 и Shiboken2
+https://download.qt.io/official_releases/QtForPython/pyside2/PySide2-5.15.2.1-src/
+Библиотеки можно заменить совместимыми версиями x86. Отладка изменений в библиотеках LGPL разрешена.
+Noto Sans — SIL Open Font License 1.1, assets/Noto-LICENSE.txt.
+Microsoft Visual C++ 14.44 x86 и компоненты Universal CRT — Microsoft Corporation.
+PyInstaller 5.13.2 — https://pyinstaller.org/en/v5.13.2/license.html

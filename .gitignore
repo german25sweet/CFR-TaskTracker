@@ -1,0 +1,23 @@
+# Публикуются только исходники, ресурсы приложения и конфигурация сборки.
+*
+!/*.py
+!/.gitignore
+!/README.md
+!/CFR.spec
+!/requirements.txt
+!/runtime-notices.txt
+!/build.ps1
+!/.github/
+!/.github/workflows/
+!/.github/workflows/windows.yml
+!/ci/
+!/ci/*.ps1
+!/ci/check.py
+!/assets/
+!/assets/*.svg
+!/assets/NotoSans-*.ttf
+!/assets/Noto-LICENSE.txt
+!/distribution/
+!/distribution/*.nsi
+!/distribution/package.py
+!/distribution/readme.ru.txt

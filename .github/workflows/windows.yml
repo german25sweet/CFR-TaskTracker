@@ -1,0 +1,37 @@
+name: Windows 8.1 x86
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 120
+    steps:
+      - name: Получить исходники
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Восстановить кэш Qt 5.15.18 x86
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/cfr/qt
+          key: qt-5.15.18-msvc1444-x86-${{ hashFiles('ci/qt.ps1', 'ci/tools.ps1') }}
+
+      - name: Собрать Qt, выполнить тесты и проверить обе версии CFR
+        shell: pwsh
+        run: ./build.ps1 -Work (Join-Path $env:RUNNER_TEMP 'cfr')
+
+      - name: Сохранить установщик и portable в одном ZIP
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ runner.temp }}/cfr/distribution/package/CFR-1.4-Windows-8.1-x86.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 7
